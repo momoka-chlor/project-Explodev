@@ -1,125 +1,276 @@
-# Explodev
+Explodev
 
-Stellar Evolution Software | 恒星演化计算软件
+Stellar Structure and Evolution Software
+
+恒星结构与演化计算软件
 
 Developed by Gaouin gazar（天柱大將軍雅王院司）
 
-Official Website / 官方网站
+Official Website | 官方网站
 
 ⸻
 
-## Introduction | 软件简介
+Overview | 项目概述
 
-Explodev is a one-dimensional stellar structure and evolution software package designed for stellar physics research, numerical experiments, and educational applications.
+Explodev is a one-dimensional stellar structure and evolution code independently developed as a personal project by a stellar physics enthusiast.
 
-The project aims to provide a flexible, efficient, and accessible computational environment for stellar evolution simulations across a broad range of initial masses, chemical compositions, and evolutionary stages.
+The software computes the internal structure and temporal evolution of stars through the numerical solution of stellar structure, energy transport, nuclear burning, and chemical evolution equations, rather than relying on interpolation or empirical fitting of precomputed evolutionary tracks.
 
-Explodev emphasizes numerical stability, adaptive computational strategies, cross-platform compatibility, and ease of installation and operation.
+The project focuses on the development of stellar physics models, numerical methods, adaptive computational strategies, and an accessible cross-platform simulation environment.
 
-Explodev 是一款面向恒星物理研究、数值实验及教学应用的一维恒星结构与演化计算软件。
+Explodev is freely available, without restrictions on its intended audience.
 
-本项目旨在为不同初始质量、化学组成及演化阶段的恒星提供灵活、高效且易于使用的数值模拟环境。
+Explodev 是由恒星物理爱好者以个人项目形式独立开发的一维恒星结构与演化计算软件。
 
-Explodev 注重数值稳定性、自适应计算策略、跨平台兼容性以及安装和操作的便捷性。
+软件通过数值求解恒星结构、能量输运、核燃烧及化学演化方程，计算恒星内部结构及其随时间的演化，而非依赖预先计算的演化轨迹进行插值或经验拟合。
 
-## Features | 主要特性
+本项目主要关注恒星物理模型、数值计算方法、自适应计算策略以及便捷的跨平台模拟环境的开发。
 
-* One-dimensional stellar structure and evolution calculations.
-* Adaptive spatial mesh and timestep control.
-* Coupled nuclear burning and chemical mixing.
-* Hydrostatic and semi-implicit hydrodynamic calculations.
-* Multiple convection, convective overshooting, and stellar wind prescriptions.
-* Simulations of advanced evolutionary stages and thermonuclear flashes.
-* Real-time visualization of stellar structure and evolutionary tracks.
-* Configurable physical and numerical parameters.
-* Cross-platform development and deployment.
+Explodev 免费发行，不限定使用对象。
 
-⸻
+Physical Framework | 物理框架
 
-* 一维恒星结构与演化计算。
-* 自适应空间网格与时间步长控制。
-* 核燃烧与化学混合耦合计算。
-* 静水力学与半隐式流体动力学计算。
-* 多种对流、对流过冲及恒星风处方。
-* 晚期恒星演化及热核闪燃模拟。
-* 恒星内部结构与演化轨迹实时可视化。
-* 可自定义的物理及数值计算参数。
-* 跨平台开发与部署。
+Explodev incorporates physical models and numerical prescriptions for:
 
-## Downloads | 软件下载
+* Stellar structure and energy transport.
+* Equations of state.
+* Radiative and conductive opacities.
+* Nuclear reaction networks and energy generation.
+* Neutrino energy losses.
+* Convection and chemical mixing.
+* Convective overshooting and semiconvection.
+* Rotational evolution and associated mixing.
+* Stellar winds and mass loss.
+* Hydrostatic and semi-implicit hydrodynamic evolution.
 
-This repository serves as the official distribution channel for Explodev.
+Explodev 包含以下物理模型与计算处方：
 
-Executable programs, physical data packages, documentation, and release notes are distributed through GitHub Releases.
+* 恒星结构与能量输运。
+* 物质状态方程。
+* 辐射不透明度与热传导不透明度。
+* 核反应网络与核能产生。
+* 中微子能量损失。
+* 对流与化学混合。
+* 对流过冲与半对流。
+* 恒星自转演化及相关混合过程。
+* 恒星风与质量损失。
+* 静水力学与半隐式流体动力学演化。
 
-本仓库为 Explodev 的官方软件发行渠道。
+Numerical Framework | 数值计算框架
 
-可执行程序、物理数据包、使用文档及版本更新说明均通过 GitHub Releases 发布。
+The numerical framework of Explodev is designed to accommodate the substantial variations in spatial and temporal scales encountered throughout stellar evolution.
 
-Please refer to the Releases section for available versions and supported platforms.
+Its numerical capabilities include:
 
-请前往本仓库的 Releases 页面获取当前可用版本及其支持的平台。
+* Implicit nonlinear equation solving.
+* Adaptive spatial mesh refinement and redistribution.
+* Adaptive timestep control.
+* Coupled stellar structure and chemical evolution calculations.
+* Numerical treatment of convective boundaries and composition gradients.
+* Adaptive convergence and failure recovery strategies.
+* Numerical treatment of thermonuclear instabilities and shell flashes.
+* Model preservation, restoration, and continuation.
 
-Physical Data Package | 物理数据包
+Selected numerical methods and physical implementations draw upon published stellar evolution literature and established stellar evolution codes, including MESA.
 
-Explodev requires an external physical data package containing the physical tables and numerical data necessary for stellar evolution calculations.
+Explodev 的数值计算框架旨在处理恒星演化过程中空间尺度与时间尺度的显著变化。
 
-The physical data package may be distributed separately from the executable program to reduce the size of software updates.
+其数值计算功能包括：
 
-Explodev 需要独立的物理数据包，其中包含恒星演化计算所需的物理表格及相关数值数据。
+* 隐式非线性方程组求解。
+* 自适应空间网格细化与重新分布。
+* 自适应时间步长控制。
+* 恒星结构与化学演化耦合计算。
+* 对流边界及化学组成梯度的数值处理。
+* 自适应收敛控制与求解失败恢复策略。
+* 热核不稳定性与壳层闪燃的数值处理。
+* 恒星模型保存、恢复与续算。
 
-为减少软件更新时的下载体积，物理数据包可能与主程序分开发行。
+部分数值方法及物理实现参考了已发表的恒星演化文献与包括 MESA 在内的既有恒星演化程序。
+
+Evolutionary Capabilities | 演化计算能力
+
+Explodev supports simulations across a broad range of stellar masses, chemical compositions, and evolutionary conditions.
+
+Evolutionary stages and physical phenomena addressed by the project include:
+
+* Pre-main-sequence evolution.
+* Main-sequence evolution.
+* Hertzsprung-gap evolution.
+* Red giant and red supergiant evolution.
+* First and second dredge-up.
+* Core helium burning.
+* Blue loops.
+* Core helium flashes and subsequent subflashes.
+* Hydrogen and helium shell flashes.
+* Asymptotic giant branch evolution.
+* Thermal pulses and hot-bottom burning.
+* Super-asymptotic giant branch evolution.
+* Advanced nuclear burning.
+* White dwarf formation and cooling.
+
+The accessible evolutionary stages depend on the initial stellar parameters, physical prescriptions, numerical settings, and the current implementation.
+
+Explodev 支持不同恒星质量、化学组成及演化条件下的数值模拟。
+
+本项目涉及的恒星演化阶段与物理现象包括：
+
+* 前主序演化。
+* 主序演化。
+* 赫氏间隙演化。
+* 红巨星与红超巨星演化。
+* 第一次与第二次上翻。
+* 核心氦燃烧。
+* 蓝回圈。
+* 核心氦闪及后续氦子闪。
+* 氢壳闪与氦壳闪。
+* 渐近巨星支演化。
+* 热脉冲与热底燃烧。
+* 超渐近巨星支演化。
+* 高级核燃烧。
+* 白矮星形成与冷却。
+
+实际可计算的演化阶段取决于恒星初始参数、物理处方、数值设置及当前版本的具体实现。
+
+Visualization and Data Output | 可视化与数据输出
+
+Explodev provides visualization and data output facilities for examining stellar evolution and internal structure.
+
+Available capabilities include:
+
+* Real-time Hertzsprung–Russell diagrams.
+* Stellar internal structure visualization.
+* Chemical abundance profiles.
+* Nuclear energy generation profiles.
+* Convective and mixing region visualization.
+* Stellar evolutionary history.
+* Kippenhahn diagram data.
+* Numerical data export.
+* Evolutionary animation and video output.
+
+Explodev 提供用于分析恒星演化及内部结构的可视化与数据输出功能，包括：
+
+* 实时赫罗图。
+* 恒星内部结构可视化。
+* 化学元素丰度剖面。
+* 核能产生率剖面。
+* 对流区与混合区可视化。
+* 恒星演化历史记录。
+* Kippenhahn 图数据。
+* 数值计算数据导出。
+* 恒星演化动画及视频输出。
+
+Platforms | 支持平台
+
+Explodev is developed primarily in C++ with an emphasis on cross-platform compatibility and straightforward deployment.
+
+The project targets the following platforms:
+
+Platform / 平台	Architecture / 架构
+Windows	x86-64
+Windows	ARM64
+Linux	x86-64
+Android	ARM64
+
+Platform availability may vary between releases. Please refer to the corresponding release notes for actual binary availability and installation requirements.
+
+Explodev 主要使用 C++ 开发，注重跨平台兼容性与部署的便捷性。
+
+不同发行版本所支持的平台可能有所不同，实际可用的编译产物及安装要求请参阅相应版本的发行说明。
+
+Downloads and Installation | 下载与安装
+
+This repository serves as an official distribution channel for Explodev.
+
+Executable programs, installation packages, physical data packages, documentation, and release notes are distributed through GitHub Releases.
+
+Please refer to the Releases section or the official website for available versions and installation instructions.
+
+本仓库为 Explodev 的官方发行渠道之一。
+
+可执行程序、安装包、物理数据包、使用文档及版本更新说明通过 GitHub Releases 发布。
+
+请前往本仓库的 Releases 页面或官方网站获取可用版本及安装说明。
+
+Physical Data Packages | 物理数据包
+
+Explodev uses dedicated physical data packages containing the physical tables and numerical data required for stellar evolution calculations.
+
+Depending on the distribution format, these packages may be included with the software or provided as separate downloads.
+
+Users should ensure that the physical data package is compatible with the installed version of Explodev.
+
+Explodev 使用专用物理数据包，其中包含恒星演化计算所需的物理表格及相关数值数据。
+
+根据不同的发行形式，物理数据包可能内置于软件安装包中，也可能作为独立文件提供下载。
+
+使用者应确保物理数据包与所安装的 Explodev 版本兼容。
 
 Development Status | 开发状态
 
-Explodev is under active development.
+Explodev is currently in the Beta development stage.
 
-Although the software has demonstrated promising capabilities across multiple stellar evolutionary stages, its physical prescriptions, numerical methods, and computational performance remain subject to continued development and validation.
+The project has demonstrated numerical capabilities across a variety of stellar evolutionary stages. Development continues in the areas of physical consistency, numerical stability, computational efficiency, and robustness under extreme evolutionary conditions.
 
-Explodev 目前处于持续开发阶段。
+Certain combinations of stellar parameters and evolutionary conditions may still encounter numerical difficulties or incomplete evolutionary sequences.
 
-尽管软件已在多个恒星演化阶段展现出良好的计算能力，其物理处方、数值方法及计算性能仍将持续完善与验证。
+The existence of a computational capability does not necessarily imply comprehensive scientific validation across the entire parameter space.
 
-Users are encouraged to report numerical issues, unexpected evolutionary behaviour, and compatibility problems.
+Explodev 目前处于 Beta 开发阶段。
 
-欢迎使用者反馈数值计算问题、异常演化行为及平台兼容性问题。
+本项目已在多种恒星演化阶段展现出相应的数值计算能力，目前仍在持续完善物理一致性、数值稳定性、计算效率及极端演化条件下的求解稳健性。
 
-## Scientific Use | 科研使用
+部分恒星参数组合及演化条件仍可能出现数值困难或演化序列不完整的情况。
 
-Explodev is intended for scientific research, independent numerical experiments, and educational purposes.
+具备某项数值计算能力并不意味着该能力已经在全部参数空间内得到完整的科学验证。
 
-Users should independently evaluate the applicability and reliability of simulation results before using them in scientific publications.
+Documentation and Validation | 技术文档与验证
 
-Technical documentation, validation results, and scientific references will be provided progressively.
+Technical documentation is currently being prepared to describe the physical assumptions, numerical algorithms, computational framework, and evolutionary capabilities of Explodev.
 
-Explodev 面向科学研究、独立数值实验及教学用途。
+The documentation will include representative evolutionary sequences, internal stellar structures, numerical validation experiments, comparisons with published stellar models, and discussions of known limitations.
 
-使用者在将模拟结果用于学术发表之前，应独立评估其适用性与可靠性。
+Explodev 的技术文档正在编写中，旨在系统说明软件的物理假设、数值算法、计算框架及恒星演化计算能力。
 
-相关技术文档、验证结果及科学参考文献将陆续发布。
+相关文档将包含具有代表性的恒星演化序列、恒星内部结构、数值验证实验、与已发表恒星模型的比较，以及对已知局限性的讨论。
 
-## Source Code and Licensing | 源代码与许可
+Scientific Responsibility | 科学责任
 
-Explodev is currently distributed free of charge. The project is not presently released as open-source software.
+Explodev is an independently developed stellar evolution project and is not affiliated with the MESA project or any academic institution.
 
-This public repository is intended for software distribution, documentation, and user feedback. The complete source code is not currently available to the public.
+Users should independently assess the physical applicability, numerical convergence, and reliability of computational results before incorporating them into scientific publications or other research.
 
-Third-party components and physical data remain subject to their respective licenses and terms of use.
+Feedback, independent validation, and constructive technical discussion are welcome.
 
-Explodev 目前免费发行，暂未以开源软件形式发布。
+Explodev 是独立开发的恒星演化项目，不隶属于 MESA 项目或任何学术机构。
 
-本公开仓库主要用于软件分发、文档发布及用户反馈，完整源代码暂不对外公开。
+使用者在将计算结果用于学术发表或其他研究之前，应独立评估其物理适用性、数值收敛性及结果可靠性。
 
-第三方组件及物理数据仍遵循其各自的许可证与使用条款。
+欢迎使用者提供反馈、开展独立验证及进行建设性的技术讨论。
 
-## Contact | 联系方式
+Source Code and Licensing | 源代码与许可
+
+Explodev is currently distributed free of charge.
+
+The complete source code of the project is not presently available to the public. This repository primarily serves as a platform for software distribution, documentation, release announcements, and user feedback.
+
+Third-party software components, numerical implementations, and physical data remain subject to their respective licenses and terms of use.
+
+Explodev 目前免费发行。
+
+本项目的完整源代码暂未公开。本仓库主要用于软件分发、技术文档发布、版本公告及使用者反馈。
+
+第三方软件组件、数值实现及物理数据仍遵循其各自的许可证与使用条款。
+
+Contact | 联系方式
 
 Gaouin gazar
-me3simgcl@outlook.com
 
 天柱大將軍雅王院司
 
-## Official Website / 官方网站:
+Email: me3simgcl@outlook.com
+
+Official Website | 官方网站
 
 https://gaowin-gazar.space
 
